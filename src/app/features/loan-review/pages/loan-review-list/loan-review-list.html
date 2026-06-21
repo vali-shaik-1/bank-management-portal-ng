@@ -1,0 +1,117 @@
+<h2 class="mb-4">
+
+  Pending Loan Applications
+
+</h2>
+
+<app-back-button></app-back-button>
+
+@if(isLoading) {
+
+  <app-loading-spinner />
+
+}
+
+@else {
+
+  <div class="card">
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          class="table table-hover">
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Tenure</th>
+              <th>Status</th>
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for(
+              loan of loans;
+              track loan.loanId
+            ) {
+
+              <tr>
+
+                <td>
+                  {{ loan.loanId }}
+                </td>
+
+                <td>
+                  {{ loan.userEmail }}
+                </td>
+
+                <td>
+                  {{ loan.loanType }}
+                </td>
+
+                <td>
+                  ₹ {{ loan.loanAmount }}
+                </td>
+
+                <td>
+                  {{ loan.tenureMonths }}
+                </td>
+
+                <td>
+
+                  <app-status-badge
+                    [status]="loan.status">
+                  </app-status-badge>
+
+                </td>
+
+                <td>
+
+                  <button
+                    class="btn btn-success btn-sm me-2"
+                    (click)="approveLoan(
+                      loan.loanId
+                    )">
+
+                    Approve
+
+                  </button>
+
+                  <button
+                    class="btn btn-danger btn-sm"
+                    (click)="rejectLoan(
+                      loan.loanId
+                    )">
+
+                    Reject
+
+                  </button>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

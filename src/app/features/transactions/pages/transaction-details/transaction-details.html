@@ -1,0 +1,120 @@
+
+<div class="mt-4">
+
+  @if (isLoading) {
+
+    <app-loading-spinner />
+
+  }
+
+  @else if (transaction) {
+
+    <div class="details-card">
+
+      <div class="details-header">
+
+        <h3>
+          Transaction Details
+        </h3>
+
+        <app-status-badge
+          [status]="transaction.transactionStatus">
+        </app-status-badge>
+
+      </div>
+
+      <div class="details-grid">
+
+        <div class="detail-item">
+
+          <span class="label">
+            Transaction ID
+          </span>
+
+          <span class="value">
+            {{ transaction.transactionId }}
+          </span>
+
+        </div>
+
+        <div class="detail-item">
+
+          <span class="label">
+            Transaction Type
+          </span>
+
+          <span class="value">
+            {{ transaction.transactionType }}
+          </span>
+
+        </div>
+
+        <div class="detail-item">
+
+          <span class="label">
+            Amount
+          </span>
+
+          <span class="value amount">
+            ₹ {{ transaction.amount | number:'1.2-2' }}
+          </span>
+
+        </div>
+
+        <div class="detail-item">
+
+          <span class="label">
+            From Account
+          </span>
+
+          <span class="value">
+            {{ transaction.fromAccountId ?? 'N/A' }}
+          </span>
+
+        </div>
+
+        <div class="detail-item">
+
+          <span class="label">
+            To Account
+          </span>
+
+          <span class="value">
+            {{ transaction.toAccountId ?? 'N/A' }}
+          </span>
+
+        </div>
+
+        <div class="detail-item full-width">
+
+          <span class="label">
+            Description
+          </span>
+
+          <span class="value">
+            {{ transaction.description }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+  @else {
+
+    <div class="alert alert-warning">
+
+      Transaction not found.
+
+    </div>
+
+  }
+
+</div>
+
+<div class="mb-3">
+  <app-back-button />
+</div>

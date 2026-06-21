@@ -1,0 +1,129 @@
+<app-page-header
+  [title]="'Beneficiaries'"
+  [subtitle]="'Manage beneficiaries'">
+</app-page-header>
+
+<app-back-button />
+<h5>
+
+  Total Beneficiaries:
+  {{ beneficiaries.length }}
+
+</h5>
+<div class="mb-3">
+
+  <a
+    routerLink="/beneficiaries/create"
+    class="btn btn-primary">
+
+    Add Beneficiary
+
+  </a>
+
+</div>
+
+@if(
+  beneficiaries.length === 0
+) {
+
+  <app-empty-state
+    message="No Beneficiaries Found">
+  </app-empty-state>
+
+}
+
+@else {
+
+  <div class="card">
+
+    <div class="card-body">
+
+      <table
+        class="table table-hover">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Nickname
+            </th>
+
+            <th>
+              Account No
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for(
+            beneficiary of beneficiaries;
+            track beneficiary.beneficiaryId
+          ) {
+
+            <tr>
+
+              <td>
+
+                {{ beneficiary.nickName }}
+
+              </td>
+
+              <td>
+
+                {{
+                  beneficiary.beneficiaryAccountNo
+                }}
+
+              </td>
+
+              <td>
+
+                {{
+                  beneficiary.active
+                    ? 'ACTIVE'
+                    : 'INACTIVE'
+                }}
+
+              </td>
+
+              <td>
+
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="
+                    deleteBeneficiary(
+                      beneficiary.beneficiaryId
+                    )
+                  ">
+
+                  Delete
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+}

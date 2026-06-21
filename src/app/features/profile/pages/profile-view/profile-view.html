@@ -1,0 +1,50 @@
+@if (profile) {
+
+  <div class="card">
+
+    <div class="card-body">
+
+      <h4>My Profile</h4>
+
+      <hr>
+
+      <p>
+        <strong>Phone:</strong>
+        {{ profile.phoneNumber }}
+      </p>
+
+      <p>
+        <strong>PAN:</strong>
+        {{ profile.panNumber }}
+      </p>
+
+      <p>
+        <strong>Occupation:</strong>
+        {{ profile.occupation }}
+      </p>
+
+      <p>
+        <strong>City:</strong>
+        {{ profile.city }}
+      </p>
+
+      <p>
+        <strong>State:</strong>
+        {{ profile.state }}
+      </p>
+
+      <p>
+        <strong>KYC Verified:</strong>
+        {{ profile.kycVerified }}
+      </p>
+
+    </div>
+
+  </div>
+
+}
+@else {
+
+  <p>Loading profile...</p>
+
+}

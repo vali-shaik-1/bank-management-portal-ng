@@ -1,0 +1,140 @@
+<app-page-header [title]="'Transactions'" [subtitle]="'Manage banking transactions'">
+</app-page-header>
+
+<div class="d-flex gap-2 mb-3">
+
+  <a routerLink="/transactions/transfer" class="btn btn-primary">
+
+    Transfer
+
+  </a>
+
+  <a routerLink="/transactions/deposit" class="btn btn-success">
+
+    Deposit
+
+  </a>
+
+  <a routerLink="/transactions/withdrawal" class="btn btn-warning">
+
+    Withdrawal
+
+  </a>
+
+</div>
+
+<div class="mb-3">
+
+  <strong>
+    Total Transactions:
+  </strong>
+
+  {{ transactions.length }}
+
+</div>
+
+@if (isLoading) {
+
+<app-loading-spinner />
+
+}
+
+@else if (transactions.length === 0) {
+
+<app-empty-state message="No Transactions Found">
+</app-empty-state>
+
+}
+
+@else {
+
+<div class="card">
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table class="table table-hover">
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+
+            <th>Type</th>
+
+            <th>Status</th>
+
+            <th>Amount</th>
+
+            <th>Description</th>
+
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (
+          transaction of transactions;
+          track transaction.transactionId
+          ) {
+
+          <tr>
+
+            <td>
+              {{ transaction.transactionId }}
+            </td>
+
+            <td>
+              {{ transaction.transactionType }}
+            </td>
+
+            <td>
+
+              <app-status-badge [status]="transaction.transactionStatus">
+              </app-status-badge>
+
+            </td>
+
+            <td>
+              ₹ {{ transaction.amount | number:'1.2-2' }}
+            </td>
+
+            <td>
+              {{ transaction.description }}
+            </td>
+
+            <td>
+
+              <a [routerLink]="[
+                      '/transactions',
+                      transaction.transactionId
+                    ]" class="btn btn-sm btn-primary">
+
+                View
+
+              </a>
+
+            </td>
+
+          </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+}
+
+<app-back-button />

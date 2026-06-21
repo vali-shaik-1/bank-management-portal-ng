@@ -1,0 +1,126 @@
+<app-back-button />
+
+<div class="transaction-form-container">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header">
+
+      <h3 class="mb-0">
+        Withdraw Funds
+      </h3>
+
+    </div>
+
+    <div class="card-body">
+
+      <form
+        [formGroup]="withdrawalForm"
+        (ngSubmit)="onSubmit()">
+
+        <!-- From Account -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            From Account ID
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="fromAccountId">
+
+          @if (
+            withdrawalForm.controls.fromAccountId.touched &&
+            withdrawalForm.controls.fromAccountId.invalid
+          ) {
+
+            <div class="text-danger mt-1">
+              From Account is required
+            </div>
+
+          }
+
+        </div>
+
+        <!-- Amount -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Amount
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="amount">
+
+          @if (
+            withdrawalForm.controls.amount.touched &&
+            withdrawalForm.controls.amount.hasError('required')
+          ) {
+
+            <div class="text-danger mt-1">
+              Amount is required
+            </div>
+
+          }
+
+          @if (
+            withdrawalForm.controls.amount.touched &&
+            withdrawalForm.controls.amount.hasError('min')
+          ) {
+
+            <div class="text-danger mt-1">
+              Amount must be greater than zero
+            </div>
+
+          }
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="mb-3">
+
+          <label class="form-label">
+            Description
+          </label>
+
+          <textarea
+            rows="3"
+            class="form-control"
+            formControlName="description">
+          </textarea>
+
+          @if (
+            withdrawalForm.controls.description.touched &&
+            withdrawalForm.controls.description.invalid
+          ) {
+
+            <div class="text-danger mt-1">
+              Description is required
+            </div>
+
+          }
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-warning"
+          [disabled]="isSubmitting">
+
+          Withdraw Funds
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

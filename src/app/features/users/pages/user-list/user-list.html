@@ -1,0 +1,111 @@
+<app-page-header [title]="'Users'" [subtitle]="'Manage System Users'">
+</app-page-header>
+
+<app-back-button></app-back-button>
+@if(isLoading) {
+
+<app-loading-spinner />
+
+}
+
+@else {
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <div class="d-flex justify-content-end mb-3">
+
+                <a routerLink="/users/create" class="btn btn-success">
+
+                    <i class="bi bi-person-plus"></i>
+
+                    Create User
+
+                </a>
+
+            </div>
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>First Name</th>
+
+                        <th>Last Name</th>
+
+                        <th>Email</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for(
+                    user of users;
+                    track user.userId
+                    ) {
+
+                    <tr>
+
+                        <td>
+
+                            {{ user.userId }}
+
+                        </td>
+
+                        <td>
+
+                            {{ user.firstName }}
+
+                        </td>
+
+                        <td>
+
+                            {{ user.lastName }}
+
+                        </td>
+
+                        <td>
+
+                            {{ user.email }}
+
+                        </td>
+
+                        <td>
+
+                            <a [routerLink]="[
+                      '/users',
+                      user.userId
+                    ]" class="btn btn-primary btn-sm">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+}

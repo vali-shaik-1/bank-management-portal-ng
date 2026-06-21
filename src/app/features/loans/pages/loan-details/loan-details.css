@@ -1,0 +1,99 @@
+.loan-details-container {
+
+  max-width: 1000px;
+
+  margin: 20px auto;
+
+}
+
+.card {
+
+  border: none;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.08);
+
+}
+
+.card-body {
+
+  padding: 30px;
+
+}
+
+.loan-title {
+
+  font-size: 1.8rem;
+
+  font-weight: 700;
+
+  margin-bottom: 20px;
+
+}
+
+.loan-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 20px;
+
+  margin-top: 20px;
+
+}
+
+.loan-item {
+
+  background: #f8f9fa;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+}
+
+.loan-item strong {
+
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #6c757d;
+
+  font-size: 0.9rem;
+
+}
+
+.loan-item span {
+
+  font-size: 1rem;
+
+  font-weight: 600;
+
+}
+
+.action-buttons {
+
+  margin-top: 30px;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  flex-wrap: wrap;
+
+}
+
+.action-buttons .btn {
+
+  min-width: 170px;
+
+}

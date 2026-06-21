@@ -1,0 +1,39 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+  <div class="container-fluid">
+
+    <span class="navbar-brand">
+
+      <i class="bi bi-bank2"></i>
+      Banking Management System
+
+    </span>
+
+    <div class="d-flex align-items-center gap-3">
+
+      <span class="text-white">
+
+        {{ email }}
+
+      </span>
+
+      <span class="badge bg-light text-dark">
+
+        {{ role }}
+
+      </span>
+
+      <button
+        class="btn btn-outline-light btn-sm"
+        (click)="logout()">
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

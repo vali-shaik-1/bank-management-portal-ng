@@ -1,0 +1,168 @@
+<div class="mb-3">
+
+  <app-back-button />
+
+</div>
+
+@if(isLoading) {
+
+  <app-loading-spinner />
+
+}
+
+@else if(loan) {
+
+  <div class="receipt-container">
+
+    <div class="receipt-card">
+
+      <div class="receipt-header">
+
+        <h2>
+
+          Loan Application Submitted
+
+        </h2>
+
+        <app-status-badge
+          [status]="loan.status">
+        </app-status-badge>
+
+      </div>
+
+      <hr>
+
+      <div class="receipt-grid">
+
+        <div>
+
+          <strong>
+            Reference No
+          </strong>
+
+          <p>
+            LOAN-{{ loan.loanId }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Loan ID
+          </strong>
+
+          <p>
+            {{ loan.loanId }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Loan Type
+          </strong>
+
+          <p>
+            {{ loan.loanType }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Loan Amount
+          </strong>
+
+          <p>
+            ₹ {{ loan.loanAmount }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Interest Rate
+          </strong>
+
+          <p>
+            {{ loan.interestRate }} %
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Tenure
+          </strong>
+
+          <p>
+            {{ loan.tenureMonths }} Months
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Applied Date
+          </strong>
+
+          <p>
+            {{ loan.appliedDate }}
+          </p>
+
+        </div>
+
+        <div>
+
+          <strong>
+            Applicant
+          </strong>
+
+          <p>
+            {{ loan.userEmail }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="action-buttons">
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="printReceipt()">
+
+          Print Receipt
+
+        </button>
+
+        <a
+          routerLink="/dashboard"
+          class="btn btn-success">
+
+          Home
+
+        </a>
+
+        <a
+          routerLink="/loans"
+          class="btn btn-outline-primary">
+
+          Loans
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

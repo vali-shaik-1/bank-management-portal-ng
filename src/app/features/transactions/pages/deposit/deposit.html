@@ -1,0 +1,118 @@
+<app-back-button />
+
+<div class="transaction-form-container">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h3>
+                Deposit Funds
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form [formGroup]="depositForm" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Deposit Account
+                    </label>
+
+                    <!-- <input type="number" class="form-control" formControlName="toAccountId"> -->
+
+                    <select class="form-select" formControlName="toAccountId">
+
+                        <option value="">
+                            Select Account
+                        </option>
+
+                        @for(
+                        account of accounts;
+                        track account.accountId
+                        ) {
+
+                        <option [value]="account.accountId">
+
+                            {{ account.accountNo }}
+                            -
+                            {{ account.userName }}
+
+                        </option>
+
+                        }
+
+                    </select>
+
+                    @if (
+                    depositForm.controls.toAccountId.touched &&
+                    depositForm.controls.toAccountId.invalid
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        Deposit Account is required
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Amount
+                    </label>
+
+                    <input type="number" class="form-control" formControlName="amount">
+
+                    @if (
+                    depositForm.controls.amount.touched &&
+                    depositForm.controls.amount.hasError('required')
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        Amount is required
+                    </div>
+
+                    }
+
+                    @if (
+                    depositForm.controls.amount.touched &&
+                    depositForm.controls.amount.hasError('min')
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        Amount must be greater than zero
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea rows="3" class="form-control" formControlName="description">
+          </textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-success" [disabled]="isSubmitting">
+
+                    Deposit Funds
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

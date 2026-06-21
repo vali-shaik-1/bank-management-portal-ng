@@ -1,0 +1,124 @@
+<div class="mb-3">
+
+    <app-back-button />
+
+</div>
+
+@if(isLoading) {
+
+<app-loading-spinner />
+
+}
+
+@else if(transaction) {
+
+<div class="receipt-container">
+
+    <div class="receipt-card">
+
+        <div class="receipt-header">
+
+            <h2>
+                Transaction Successful
+            </h2>
+
+            <!-- <app-status-badge
+          [status]="transaction.transactionStatus">
+        </app-status-badge> -->
+
+            <span class="badge text-bg-success">
+
+                {{ transaction.transactionStatus }}
+
+            </span>
+
+        </div>
+
+        <hr>
+
+        <div class="receipt-grid">
+
+            <div>
+                <strong>Reference No</strong>
+                <p>
+                    TXN-{{ transaction.transactionId }}
+                </p>
+            </div>
+
+            <div>
+                <strong>Transaction ID</strong>
+                <p>
+                    {{ transaction.transactionId }}
+                </p>
+            </div>
+
+            <div>
+                <strong>Transaction Type</strong>
+                <p>
+                    {{ transaction.transactionType }}
+                </p>
+            </div>
+
+            <div>
+                <strong>Amount</strong>
+                <p>
+                    ₹ {{ transaction.amount }}
+                </p>
+            </div>
+
+            <div>
+                <strong>From Account</strong>
+                <p>
+                    {{ transaction.fromAccountId ?? 'N/A' }}
+                </p>
+            </div>
+
+            <div>
+                <strong>To Account</strong>
+                <p>
+                    {{ transaction.toAccountId ?? 'N/A' }}
+                </p>
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <strong>Description</strong>
+
+            <p>
+                {{ transaction.description }}
+            </p>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button type="button" 
+                    class="btn btn-primary" 
+                    (click)="printReceipt()">
+                    <i class="bi bi-printer"></i>
+                Print Receipt
+
+            </button>
+
+            <a routerLink="/dashboard" class="btn btn-success">
+<i class="bi bi-house-door"></i>
+                Home
+
+            </a>
+
+            <a routerLink="/transactions" class="btn btn-outline-secondary">
+
+                <i class="bi bi-clock-history"></i>
+                Transactions
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+}

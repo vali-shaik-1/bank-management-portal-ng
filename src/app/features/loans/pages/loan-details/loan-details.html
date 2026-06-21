@@ -1,0 +1,98 @@
+<app-back-button />
+
+@if(isLoading) {
+
+  <app-loading-spinner />
+
+}
+
+@else if(loan) {
+
+  <div class="card">
+
+    <div class="card-body">
+
+      <h3>
+
+        Loan Details
+
+      </h3>
+
+      <hr>
+
+      <p>
+        <strong>Loan ID:</strong>
+        {{ loan.loanId }}
+      </p>
+
+      <p>
+        <strong>Loan Type:</strong>
+        {{ loan.loanType }}
+      </p>
+
+      <p>
+        <strong>Loan Amount:</strong>
+        ₹ {{ loan.loanAmount }}
+      </p>
+
+      <p>
+        <strong>Interest Rate:</strong>
+        {{ loan.interestRate }}%
+      </p>
+
+      <p>
+        <strong>Tenure:</strong>
+        {{ loan.tenureMonths }} Months
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+
+        <app-status-badge
+          [status]="loan.status">
+        </app-status-badge>
+
+      </p>
+
+      <p>
+        <strong>Applied Date:</strong>
+        {{ loan.appliedDate }}
+      </p>
+
+      <p>
+        <strong>Approved Date:</strong>
+        {{ loan.approvedDate ?? 'Pending' }}
+      </p>
+
+      <p>
+        <strong>User Email:</strong>
+        {{ loan.userEmail }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="action-buttons">
+
+  <a
+    routerLink="/dashboard"
+    class="btn btn-success">
+
+    <i class="bi bi-house-door"></i>
+    Home
+
+  </a>
+
+  <a
+    routerLink="/loans"
+    class="btn btn-outline-primary">
+
+    <i class="bi bi-arrow-left"></i>
+    Loans
+
+  </a>
+
+</div>
+
+}

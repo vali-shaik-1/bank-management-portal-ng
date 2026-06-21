@@ -1,0 +1,138 @@
+<app-page-header
+  [title]="'Loans'"
+  [subtitle]="'Manage your loans'">
+</app-page-header>
+<app-back-button></app-back-button>
+<div class="d-flex justify-content-between mb-3">
+
+  <h5>
+
+    Total Loans:
+    {{ loans.length }}
+
+  </h5>
+
+  <a
+    routerLink="/loans/apply"
+    class="btn btn-primary">
+
+    Apply Loan
+
+  </a>
+
+</div>
+
+@if(isLoading) {
+
+  <app-loading-spinner />
+
+}
+
+@else if(loans.length === 0) {
+
+  <app-empty-state
+    message="No Loans Found">
+  </app-empty-state>
+
+}
+
+@else {
+
+  <div class="card">
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          class="table table-hover">
+
+          <thead>
+
+            <tr>
+
+              <th>Loan ID</th>
+
+              <th>Type</th>
+
+              <th>Amount</th>
+
+              <th>Interest</th>
+
+              <th>Tenure</th>
+
+              <th>Status</th>
+
+              <th>Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for(
+              loan of loans;
+              track loan.loanId
+            ) {
+
+              <tr>
+
+                <td>
+                  {{ loan.loanId }}
+                </td>
+
+                <td>
+                  {{ loan.loanType }}
+                </td>
+
+                <td>
+                  ₹ {{ loan.loanAmount }}
+                </td>
+
+                <td>
+                  {{ loan.interestRate }}%
+                </td>
+
+                <td>
+                  {{ loan.tenureMonths }}
+                </td>
+
+                <td>
+
+                  <app-status-badge
+                    [status]="loan.status">
+                  </app-status-badge>
+
+                </td>
+
+                <td>
+
+                  <a
+                    [routerLink]="[
+                      '/loans',
+                      loan.loanId
+                    ]"
+                    class="btn btn-sm btn-primary">
+
+                    View
+
+                  </a>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}

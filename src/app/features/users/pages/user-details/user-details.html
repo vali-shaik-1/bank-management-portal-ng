@@ -1,0 +1,171 @@
+<div class="mb-3">
+
+  <app-back-button />
+
+</div>
+
+@if(isLoading) {
+
+  <app-loading-spinner />
+
+}
+
+@else if(user) {
+
+  <div class="user-details-container">
+
+    <div class="card shadow-sm">
+
+      <div class="card-header">
+
+        <h3 class="mb-0">
+
+          User Details
+
+        </h3>
+
+      </div>
+
+      <!-- <div class="card-body">
+
+        <div class="details-grid">
+
+          <div>
+
+            <strong>User ID</strong>
+
+            <p>
+
+              {{ user.userId }}
+
+            </p>
+
+          </div>
+
+          <div>
+
+            <strong>First Name</strong>
+
+            <p>
+
+              {{ user.firstName }}
+
+            </p>
+
+          </div>
+
+          <div>
+
+            <strong>Last Name</strong>
+
+            <p>
+
+              {{ user.lastName }}
+
+            </p>
+
+          </div>
+
+          <div>
+
+            <strong>Email</strong>
+
+            <p>
+
+              {{ user.email }}
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div> -->
+
+
+<div class="user-profile-header">
+
+  <div class="avatar">
+
+    {{ user.firstName.charAt(0) }}
+
+  </div>
+
+  <div>
+
+    <h2>
+
+      {{ user.firstName }}
+      {{ user.lastName }}
+
+    </h2>
+
+    <p>
+
+      {{ user.email }}
+
+    </p>
+
+  </div>
+
+</div>
+
+<hr>
+
+<div class="details-grid">
+
+  <div class="detail-card">
+
+    <span>User ID</span>
+
+    <h5>
+
+      {{ user.userId }}
+
+    </h5>
+
+  </div>
+
+  <div class="detail-card">
+
+    <span>First Name</span>
+
+    <h5>
+
+      {{ user.firstName }}
+
+    </h5>
+
+  </div>
+
+  <div class="detail-card">
+
+    <span>Last Name</span>
+
+    <h5>
+
+      {{ user.lastName }}
+
+    </h5>
+
+  </div>
+
+  <div class="detail-card">
+
+    <span>Email</span>
+
+    <h5>
+
+      {{ user.email }}
+
+    </h5>
+
+  </div>
+
+</div>
+
+    </div>
+
+  </div>
+
+}

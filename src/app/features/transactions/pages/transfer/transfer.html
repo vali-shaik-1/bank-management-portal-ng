@@ -1,0 +1,175 @@
+<app-back-button />
+
+<div class="transfer-container">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h3 class="mb-0">
+                Fund Transfer
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+            @if(errorMessage) {
+
+            <div class="alert alert-danger">
+
+                {{ errorMessage }}
+
+            </div>
+
+            }
+            <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        From Account ID
+                    </label>
+
+                    <!-- <input type="number" class="form-control" formControlName="fromAccountId"> -->
+
+                    <select class="form-select" formControlName="fromAccountId">
+
+                        <option value="">
+                            Select Account
+                        </option>
+
+                        @for(
+                        account of accounts;
+                        track account.accountId
+                        ) {
+
+                        <option [value]="account.accountId">
+
+                            {{ account.accountNo }}
+                            |
+                            {{ account.userName }}
+                            |
+                             ₹{{ account.balance }}
+                            
+
+                        </option>
+
+                        }
+
+                    </select>
+
+                    @if (
+                    transferForm.controls.fromAccountId.touched &&
+                    transferForm.controls.fromAccountId.invalid
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        From Account is required
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        To Account ID
+                    </label>
+
+                    <!-- <input type="number" class="form-control" formControlName="toAccountId"> -->
+
+                    <select class="form-select" formControlName="toAccountId">
+
+                        <option value="">
+                            Select Account
+                        </option>
+
+                        @for(
+                        account of accounts;
+                        track account.accountId
+                        ) {
+
+                        <option [value]="account.accountId">
+
+                            {{ account.accountNo }}
+                            -
+                            {{ account.userName }}
+
+                        </option>
+
+                        }
+
+                    </select>
+
+
+                    @if (
+                    transferForm.controls.toAccountId.touched &&
+                    transferForm.controls.toAccountId.invalid
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        To Account is required
+                    </div>
+
+                    }
+
+                </div>
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Amount
+                    </label>
+
+                    <input type="number" class="form-control" formControlName="amount">
+
+                    @if (
+                    transferForm.controls.amount.touched &&
+                    transferForm.controls.amount.hasError('required')
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        Amount is required
+                    </div>
+
+                    }
+
+                    @if (
+                    transferForm.controls.amount.touched &&
+                    transferForm.controls.amount.hasError('min')
+                    ) {
+
+                    <div class="text-danger mt-1">
+                        Amount must be greater than zero
+                    </div>
+
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Description
+
+                    </label>
+
+                    <textarea rows="3" class="form-control" formControlName="description">
+          </textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+
+                    Transfer Funds
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

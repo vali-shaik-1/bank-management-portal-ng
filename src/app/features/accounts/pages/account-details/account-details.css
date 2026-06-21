@@ -1,0 +1,12 @@
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  background-color: #f8f9fa;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}

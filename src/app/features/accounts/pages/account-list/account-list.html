@@ -1,0 +1,116 @@
+<app-page-header [title]="'Accounts'" [subtitle]="'Manage customer accounts'">
+</app-page-header>
+
+<div class="mb-3">
+
+    <strong>
+        Total Accounts:
+    </strong>
+
+    {{ accounts.length }}
+
+</div>
+
+@if(isLoading) {
+
+<app-empty-state message="No Accounts Found">
+</app-empty-state>
+
+<app-loading-spinner />
+
+}
+@else {
+
+<div class="card">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Account No</th>
+
+                        <th>User</th>
+
+                        <th>Type</th>
+
+                        <th>Status</th>
+
+                        <th>Balance</th>
+
+                        <th>Branch</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for(account of accounts;track account.accountId) {
+
+                    <tr>
+
+                        <td>
+                            {{ account.accountNo }}
+                        </td>
+
+                        <td>
+                            {{ account.userName }}
+                        </td>
+
+                        <td>
+                            {{ account.accountType }}
+                        </td>
+
+                        <td>
+                            <!-- {{ account.accountStatus }} -->
+
+                            <app-status-badge [status]="account.accountStatus">
+                            </app-status-badge>
+                        </td>
+
+                        <td>
+                            {{ account.balance | number:'1.2-2' }}
+                        </td>
+
+                        <td>
+                            {{ account.branchName }}
+                        </td>
+
+                        <td>
+
+                            <a [routerLink]="[
+                      '/accounts',
+                      account.accountId
+                    ]" class="btn btn-sm btn-primary">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
+
+<app-back-button />

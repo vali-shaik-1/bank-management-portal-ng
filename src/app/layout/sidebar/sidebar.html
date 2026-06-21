@@ -1,0 +1,54 @@
+<div class="sidebar-brand">
+
+  <i class="bi bi-bank2"></i>
+
+  <div>
+
+    <h5>
+
+      Banking Management
+
+    </h5>
+
+    <small>
+
+      System
+
+    </small>
+
+  </div>
+
+</div>
+
+
+
+<div class="sidebar">
+
+  <ul class="nav flex-column">
+
+    @for (item of menuItems; track item.route) {
+
+      <li class="nav-item">
+
+        <a
+          class="nav-link"
+          [routerLink]="item.route"
+          routerLinkActive="active">
+
+          <i [class]="item.icon"></i>
+
+          <span class="ms-2">
+
+            {{ item.label }}
+
+          </span>
+
+        </a>
+
+      </li>
+
+    }
+
+  </ul>
+
+</div>
